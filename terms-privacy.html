@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="CircularAI">
+  <meta name="referrer" content="no-referrer">
+  <title>Terms and Privacy | CircularAI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+  <div id="nav"></div>
+
+  <main class="container-xl py-5" style="max-width:820px">
+    <div class="eyebrow">Legal</div>
+    <h1 class="display-6 mb-4">Terms of Service and Privacy</h1>
+
+    <p class="text-secondary">
+      This is a student project prototype. The text below describes how the prototype behaves. It is not legal advice.
+    </p>
+
+    <h2 class="h5 mt-4">What we store</h2>
+    <p class="text-secondary">
+      Your name, email, role, area and the actions you take (scans, listings, offers, pickups, messages). In this web prototype the data stays in your own browser. In production it will be stored in PostgreSQL on Supabase.
+    </p>
+
+    <h2 class="h5 mt-4">Images</h2>
+    <p class="text-secondary">
+      Photos you scan are processed in your browser and are not uploaded in this prototype.
+    </p>
+
+    <h2 class="h5 mt-4">Security</h2>
+    <p class="text-secondary">
+      Passwords are salted and hashed. Sessions expire after inactivity. Administrative actions are written to a tamper-evident audit log.
+    </p>
+
+    <h2 class="h5 mt-4">Your choices</h2>
+    <p class="text-secondary">
+      You can edit your profile, change your password and log out at any time from Profile and settings.
+    </p>
+
+    <h2 class="h5 mt-4">Acceptable use</h2>
+    <p class="text-secondary">
+      List only material you are entitled to sell. Do not post misleading quantities or prices. Accounts that do may be suspended.
+    </p>
+  </main>
+
+  <div id="foot"></div>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/chat.js" defer></script>
+  <script src="assets/js/pages.js" defer></script>
+  <script src="assets/js/roles.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => CA.run("none", "public"));
+  </script>
+</body>
+</html>

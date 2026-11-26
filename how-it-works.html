@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="CircularAI">
+  <meta name="referrer" content="no-referrer">
+  <title>How it works | CircularAI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+  <div id="nav"></div>
+
+  <main class="container-xl py-5">
+    <div class="eyebrow">How it works</div>
+    <h1 class="display-6 mb-2">The system behind the platform</h1>
+    <p class="text-secondary mb-4" style="max-width:680px">
+      Each stage maps to a component in the project proposal. Formulas shown are the ones this prototype uses.
+    </p>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="fico"><i data-ic="scan"></i></div>
+            <h2 class="h5">1. Waste recognition</h2>
+            <p class="text-secondary small mb-0">
+              Production: EfficientNet fine-tuned by transfer learning, YOLO for photos with several items.
+              This prototype uses a colour and texture stand-in so the flow can be tried.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="fico"><i data-ic="trend"></i></div>
+            <h2 class="h5">2. Recovery estimate</h2>
+            <div class="code">recovered_kg = quantity × base_rate × quality
+value_KES    = recovered_kg × market_price
+CO2e_saved   = quantity × factor</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="fico"><i data-ic="store"></i></div>
+            <h2 class="h5">3. Matching</h2>
+            <div class="code">S = 0.40·material + 0.25·distance
+  + 0.20·quantity_fit + 0.15·reliability</div>
+            <p class="text-secondary small mt-2 mb-0">Weights are starting values, tuned on test scenarios.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="fico"><i data-ic="route"></i></div>
+            <h2 class="h5">4. Collection routing</h2>
+            <p class="text-secondary small mb-0">
+              Nearest-neighbour tour improved by 2-opt swaps. Production adds OR-Tools with time windows and vehicle capacity.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="fico"><i data-ic="chart"></i></div>
+            <h2 class="h5">5. Predictive analytics</h2>
+            <p class="text-secondary small mb-0">
+              Monthly volumes are forecast by trend and seasonality. Production compares XGBoost and LSTM against this baseline.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="fico"><i data-ic="db"></i></div>
+            <h2 class="h5">6. Data platform</h2>
+            <p class="text-secondary small mb-0">
+              Operational data feeds a warehouse with a star schema for OLAP, mining and model retraining, all visible to administrators.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h4 mt-5 mb-3">Architecture</h2>
+    <div class="row g-3">
+      <div class="col-md-3">
+        <div class="node h-100">
+          <b>Clients</b>
+          <p class="text-secondary small mb-0">Web now, Flutter app next, optional IoT bin sensors</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="node h-100">
+          <b>API</b>
+          <p class="text-secondary small mb-0">Django REST Framework with role permissions and Channels for real time</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="node h-100">
+          <b>Data</b>
+          <p class="text-secondary small mb-0">PostgreSQL + PostGIS on Supabase, Supabase Storage for images</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="node h-100">
+          <b>AI services</b>
+          <p class="text-secondary small mb-0">Model server for vision, recovery, forecasting and routing</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h4 mt-5 mb-3">Security and performance</h2>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <b>Security</b>
+            <ul class="small text-secondary mb-0 mt-2">
+              <li>PBKDF2-SHA256 password hashing with per-user salt</li>
+              <li>Role-based route guards and audited access denials</li>
+              <li>Login lockout, idle session timeout, tab-scoped sessions</li>
+              <li>All user text escaped before display, strict input validation</li>
+              <li>Hash-chained audit log with integrity verification</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <b>Speed</b>
+            <ul class="small text-secondary mb-0 mt-2">
+              <li>No framework runtime, scripts deferred, small payloads</li>
+              <li>Hand-written SVG charts instead of heavy chart libraries</li>
+              <li>Debounced search, event delegation, minimal DOM updates</li>
+              <li>Pages are static HTML, ready for CDN caching</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="foot"></div>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/chat.js" defer></script>
+  <script src="assets/js/pages.js" defer></script>
+  <script src="assets/js/roles.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => CA.run("none", "public"));
+  </script>
+</body>
+</html>

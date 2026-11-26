@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="CircularAI">
+  <meta name="referrer" content="no-referrer">
+  <title>CircularAI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+  <div id="nav"></div>
+
+  <header class="container-xl hero">
+    <div class="glow"></div>
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6 reveal">
+        <div class="d-flex align-items-center gap-2 mb-4 small text-secondary">
+          <span class="dot"></span> CircularAI || Web preview
+        </div>
+        <h1 class="hero-type mb-4">
+          Waste in.<br><span class="serif grad">Value out.</span>
+        </h1>
+        <p class="lead text-secondary mb-4" style="max-width:520px">
+          CircularAI recognises waste from a photo, estimates what can be recovered, and connects it with the collectors and recyclers who can use it. Browse as a guest or sign in to list, collect and buy.
+        </p>
+        <div class="d-flex flex-wrap gap-2" id="heroCta">
+          <a class="btn btn-accent btn-lg" href="scan.html"><i data-ic="scan"></i> Scan an item</a>
+          <a class="btn btn-soft btn-lg" href="marketplace.html"><i data-ic="store"></i> Browse the market</a>
+        </div>
+        <div class="d-flex flex-wrap gap-4 mt-4 small text-secondary">
+          <span><i data-ic="check"></i> No account to explore</span>
+          <span><i data-ic="check"></i> English · Kiswahili</span>
+          <span><i data-ic="check"></i> Mobile app next</span>
+        </div>
+      </div>
+      <div class="col-lg-6 reveal" style="animation-delay:.15s">
+        <div id="conveyor"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="marq" aria-hidden="true">
+    <div>
+      <span>PET plastic</span><span class="grad">•</span>
+      <span>HDPE plastic</span><span class="grad">•</span>
+      <span>Glass</span><span class="grad">•</span>
+      <span>Aluminium</span><span class="grad">•</span>
+      <span>Cardboard and paper</span><span class="grad">•</span>
+      <span>Organic waste</span><span class="grad">•</span>
+      <span>E-waste</span><span class="grad">•</span>
+      <span>Textiles</span><span class="grad">•</span>
+      <span>Scrap metal</span><span class="grad">•</span>
+      <span>PET plastic</span><span class="grad">•</span>
+      <span>HDPE plastic</span><span class="grad">•</span>
+      <span>Glass</span><span class="grad">•</span>
+      <span>Aluminium</span><span class="grad">•</span>
+      <span>Cardboard and paper</span><span class="grad">•</span>
+      <span>Organic waste</span><span class="grad">•</span>
+      <span>E-waste</span><span class="grad">•</span>
+      <span>Textiles</span><span class="grad">•</span>
+      <span>Scrap metal</span><span class="grad">•</span>
+    </div>
+  </div>
+
+  <section class="container-xl sec">
+    <div class="row g-5 align-items-end">
+      <div class="col-lg-6" data-rv>
+        <div class="eyebrow">The problem</div>
+        <div class="bignum grad">3.40<span style="font-size:.4em"> bn t</span></div>
+        <p class="text-secondary mt-2 mb-0">of waste a year by 2050, projected by the World Bank (Kaza et al., 2018).</p>
+      </div>
+      <div class="col-lg-6" data-rv="120">
+        <h2 class="h3 mb-3">Value is lost where material is mixed, unlabelled and unsold.</h2>
+        <div class="fact d-flex gap-3 align-items-baseline">
+          <b class="grad">1</b><span class="text-secondary">Nobody can name or grade the material at the source.</span>
+        </div>
+        <div class="fact d-flex gap-3 align-items-baseline">
+          <b class="grad">2</b><span class="text-secondary">Recovery value is guessed, so prices are unfair.</span>
+        </div>
+        <div class="fact d-flex gap-3 align-items-baseline">
+          <b class="grad">3</b><span class="text-secondary">Supply and demand rarely meet, so loads travel far for nothing.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-xl pb-5">
+    <div class="d-flex flex-wrap align-items-end gap-3 mb-3" data-rv>
+      <div>
+        <div class="eyebrow">From the field</div>
+        <h2 class="display-6 mb-0">Four stages, one traceable loop</h2>
+      </div>
+    </div>
+    <div id="carouselMount" data-rv="100"></div>
+  </section>
+
+  <section class="band">
+    <div class="container-xl sec">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5" data-rv>
+          <div id="loopMount"></div>
+        </div>
+        <div class="col-lg-7" data-rv="120">
+          <div class="eyebrow">How it works</div>
+          <h2 class="display-6 mb-4">From a photo to a sale</h2>
+          <div class="timeline">
+            <div><b>Snap.</b> <span class="text-secondary">Upload a photo. The model names the material and shows its confidence.</span></div>
+            <div><b>Estimate.</b> <span class="text-secondary">Enter quantity and condition. Recoverable weight and value are calculated.</span></div>
+            <div><b>Match.</b> <span class="text-secondary">Buyers are ranked by S = 0.40 material + 0.25 distance + 0.20 quantity + 0.15 reliability.</span></div>
+            <div><b>Collect.</b> <span class="text-secondary">A collector accepts the job and gets an optimised route.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-xl sec">
+    <div class="eyebrow" data-rv>Platform</div>
+    <h2 class="display-6 mb-4" data-rv>Six parts that work as one</h2>
+    <div>
+      <a class="plat-row" href="scan.html" data-rv="0">
+        <span class="n">01</span>
+        <div>
+          <div class="xs text-secondary text-uppercase" style="letter-spacing:.14em">Recognise</div>
+          <h3>AI Waste Recognition</h3>
+          <p class="text-secondary small mb-0 mt-1" style="max-width:640px">Photograph an item and get its material class, a confidence score and a heat map of what the model looked at.</p>
+        </div>
+        <span class="go">→</span>
+      </a>
+      <a class="plat-row" href="scan.html" data-rv="60">
+        <span class="n">02</span>
+        <div>
+          <div class="xs text-secondary text-uppercase" style="letter-spacing:.14em">Recover</div>
+          <h3>Material Recovery Intelligence</h3>
+          <p class="text-secondary small mb-0 mt-1" style="max-width:640px">Quantity × recovery rate × quality gives recoverable weight, value and CO₂e saved before anything moves.</p>
+        </div>
+        <span class="go">→</span>
+      </a>
+      <a class="plat-row" href="marketplace.html" data-rv="120">
+        <span class="n">03</span>
+        <div>
+          <div class="xs text-secondary text-uppercase" style="letter-spacing:.14em">Exchange</div>
+          <h3>Intelligent Recycling Marketplace</h3>
+          <p class="text-secondary small mb-0 mt-1" style="max-width:640px">Buyers are ranked per listing by a match score over material, distance, quantity fit and reliability.</p>
+        </div>
+        <span class="go">→</span>
+      </a>
+      <a class="plat-row" href="login.html" data-rv="180">
+        <span class="n">04</span>
+        <div>
+          <div class="xs text-secondary text-uppercase" style="letter-spacing:.14em">Collect</div>
+          <h3>Smart Collection Optimisation</h3>
+          <p class="text-secondary small mb-0 mt-1" style="max-width:640px">Nearest-neighbour tours improved by 2-opt cut kilometres for collectors.</p>
+        </div>
+        <span class="go">→</span>
+      </a>
+      <a class="plat-row" href="impact.html" data-rv="240">
+        <span class="n">05</span>
+        <div>
+          <div class="xs text-secondary text-uppercase" style="letter-spacing:.14em">Predict</div>
+          <h3>Predictive Waste Analytics</h3>
+          <p class="text-secondary small mb-0 mt-1" style="max-width:640px">Trend and seasonality forecasts show where volume will land next month.</p>
+        </div>
+        <span class="go">→</span>
+      </a>
+      <a class="plat-row" href="login.html" data-rv="300">
+        <span class="n">06</span>
+        <div>
+          <div class="xs text-secondary text-uppercase" style="letter-spacing:.14em">Govern</div>
+          <h3>Admin and trust layer</h3>
+          <p class="text-secondary small mb-0 mt-1" style="max-width:640px">Hash-chained audit logs, error tracking, failover monitoring, a warehouse and model training.</p>
+        </div>
+        <span class="go">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container-xl sec">
+      <div class="d-flex flex-wrap align-items-end gap-3 mb-3" data-rv>
+        <div>
+          <div class="eyebrow">Live marketplace</div>
+          <h2 class="display-6 mb-0">Open material near you</h2>
+        </div>
+        <a class="btn btn-soft ms-auto" href="marketplace.html">See all listings</a>
+      </div>
+      <div class="row g-3" id="homeListings"></div>
+    </div>
+  </section>
+
+  <section class="container-xl sec">
+    <div class="row g-4 text-center text-md-start">
+      <div class="col-md-4" data-rv>
+        <div class="bignum grad" style="font-size:clamp(3rem,7vw,5.5rem)" data-count data-dec="0">0</div>
+        <p class="text-secondary mb-0">tonnes of material in the demo dataset</p>
+      </div>
+      <div class="col-md-4" data-rv="100">
+        <div class="bignum grad" style="font-size:clamp(3rem,7vw,5.5rem)" data-count data-dec="1">0</div>
+        <p class="text-secondary mb-0">tonnes CO₂e avoided (indicative factors)</p>
+      </div>
+      <div class="col-md-4" data-rv="200">
+        <div class="bignum grad" style="font-size:clamp(3rem,7vw,5.5rem)" data-count data-dec="1">0</div>
+        <p class="text-secondary mb-0">million KES of recovered value</p>
+      </div>
+    </div>
+    <p class="xs text-secondary mt-3 mb-0">Demo data used to build and test the platform.</p>
+  </section>
+
+  <section class="band">
+    <div class="container-xl sec">
+      <div class="eyebrow" data-rv>Who it is for</div>
+      <h2 class="display-6 mb-4" data-rv>A workspace for every role</h2>
+      <div class="role-tabs d-flex flex-wrap gap-2 mb-4" id="roleTabs">
+        <button class="btn btn-soft active" data-role="generator">Waste generators</button>
+        <button class="btn btn-soft " data-role="collector">Collectors</button>
+        <button class="btn btn-soft " data-role="buyer">Recyclers and buyers</button>
+        <button class="btn btn-soft " data-role="admin">Administrators</button>
+      </div>
+      <div class="role-pane card" data-pane="generator">
+        <div class="card-body p-4">
+          <h3 class="h4 mb-3">Waste generators</h3>
+          <ul class="mb-4 text-secondary">
+            <li class="mb-1">Scan items and list recovered material</li>
+            <li class="mb-1">Request pickups with one form</li>
+            <li class="mb-1">Track kilograms, value and CO₂e avoided</li>
+            <li class="mb-1">Chat with collectors and buyers</li>
+          </ul>
+          <a class="btn btn-accent" href="signup.html">Create a free account</a>
+        </div>
+      </div>
+      <div class="role-pane card" data-pane="collector" hidden>
+        <div class="card-body p-4">
+          <h3 class="h4 mb-3">Collectors</h3>
+          <ul class="mb-4 text-secondary">
+            <li class="mb-1">See open requests near you</li>
+            <li class="mb-1">Accept jobs and plan the shortest tour</li>
+            <li class="mb-1">Mark pickups complete and track earnings</li>
+            <li class="mb-1">Message generators directly</li>
+          </ul>
+          <a class="btn btn-accent" href="signup.html">Create a free account</a>
+        </div>
+      </div>
+      <div class="role-pane card" data-pane="buyer" hidden>
+        <div class="card-body p-4">
+          <h3 class="h4 mb-3">Recyclers and buyers</h3>
+          <ul class="mb-4 text-secondary">
+            <li class="mb-1">Match scores rank supply for your plant</li>
+            <li class="mb-1">Make offers and post demand</li>
+            <li class="mb-1">Follow orders and offer status</li>
+            <li class="mb-1">Supply analytics by material</li>
+          </ul>
+          <a class="btn btn-accent" href="signup.html">Create a free account</a>
+        </div>
+      </div>
+      <div class="role-pane card" data-pane="admin" hidden>
+        <div class="card-body p-4">
+          <h3 class="h4 mb-3">Administrators</h3>
+          <ul class="mb-4 text-secondary">
+            <li class="mb-1">Audit logs with integrity verification</li>
+            <li class="mb-1">Error tracker and fault-tolerance console</li>
+            <li class="mb-1">Warehouse, OLAP, mining and model training</li>
+            <li class="mb-1">Users, roles and model registry</li>
+          </ul>
+          <a class="btn btn-accent" href="signup.html">Create a free account</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-xl sec">
+    <div class="eyebrow">FAQ</div>
+    <h2 class="display-6 mb-4">Questions people ask</h2>
+    <div class="accordion" id="faq" style="max-width:760px">
+      <div class="accordion-item bg-transparent">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed bg-transparent shadow-none" data-bs-toggle="collapse" data-bs-target="#q1">Do I need an account?</button>
+        </h3>
+        <div id="q1" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body text-secondary small">No. Guests can browse the marketplace, run the AI scan and read about the platform. An account is needed to list, buy, collect and chat.</div>
+        </div>
+      </div>
+      <div class="accordion-item bg-transparent">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed bg-transparent shadow-none" data-bs-toggle="collapse" data-bs-target="#q2">How accurate is the scan?</button>
+        </h3>
+        <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body text-secondary small">This web preview uses a demonstration classifier. The production model is an EfficientNet trained on public and local data, and its per-class results will be published after testing.</div>
+        </div>
+      </div>
+      <div class="accordion-item bg-transparent">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed bg-transparent shadow-none" data-bs-toggle="collapse" data-bs-target="#q3">Where do recovery figures come from?</button>
+        </h3>
+        <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body text-secondary small">Quantity × a base recovery rate × a quality factor. Base rates are indicative values from published recycling literature and recycler interviews.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-xl pb-5" data-rv>
+    <div class="card text-center" style="background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 20%,var(--panel)),color-mix(in srgb,var(--a2) 20%,var(--panel)))">
+      <div class="card-body py-5">
+        <h2 class="display-6">Start closing the loop</h2>
+        <p class="text-secondary my-3">Create a free account or try a demo role in one click.</p>
+        <div class="d-flex justify-content-center flex-wrap gap-2">
+          <a class="btn btn-accent btn-lg" href="signup.html">Create account</a>
+          <a class="btn btn-soft btn-lg" href="login.html">Use a demo account</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="foot"></div>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/chat.js" defer></script>
+  <script src="assets/js/pages.js" defer></script>
+  <script src="assets/js/roles.js" defer></script>
+  <script src="assets/js/scenes.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => CA.run("home", "public"));
+  </script>
+</body>
+</html>

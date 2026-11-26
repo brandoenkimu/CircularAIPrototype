@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="CircularAI">
+  <meta name="referrer" content="no-referrer">
+  <title>Sign up | CircularAI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+  <div class="auth flip">
+    <section class="heroside" id="hero"
+             data-h='<h2>Join the <span class="grad">circular economy</span></h2>'
+             data-sub="Create an account to turn waste into traceable value, on web and soon on mobile."
+             aria-hidden="false"></section>
+
+    <section class="formside">
+      <div class="authtop">
+        <a class="btn btn-soft btn-sm" href="index.html">Home</a>
+        <div class="dropdown">
+          <button class="iconbtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-label="Themes"><i data-ic="palette"></i></button>
+          <div class="dropdown-menu dropdown-menu-end p-3" id="authTheme" style="width:270px"></div>
+        </div>
+      </div>
+
+      <div class="box reveal">
+        <div class="brand mb-4">
+          <span data-logo style="width:36px;height:36px;display:inline-block"></span>
+          <span>Circular<b class="grad">AI</b></span>
+        </div>
+
+        <h1 class="h2">Create Account</h1>
+        <p class="text-secondary mb-4">Sign up to get started</p>
+
+        <form id="sf" novalidate>
+          <div class="mb-3">
+            <label class="form-label small text-secondary" for="sn">Full Name</label>
+            <div class="input-icon">
+              <i data-ic="user"></i>
+              <input class="form-control" id="sn" autocomplete="name" placeholder="Enter your full name" maxlength="60">
+            </div>
+            <div class="small text-danger mt-1" id="sne"></div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small text-secondary" for="se">Email</label>
+            <div class="input-icon">
+              <i data-ic="mail"></i>
+              <input class="form-control" id="se" type="email" autocomplete="email" placeholder="Enter your email">
+            </div>
+            <div class="small text-danger mt-1" id="see"></div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small text-secondary" for="sr">I am a</label>
+            <select class="form-select" id="sr">
+              <option value="generator">Waste generator (household or business)</option>
+              <option value="collector">Collector or transporter</option>
+              <option value="buyer">Recycler or buyer</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small text-secondary" for="sp">Password</label>
+            <div class="input-icon">
+              <i data-ic="lock"></i>
+              <input class="form-control" id="sp" type="password" autocomplete="new-password" placeholder="Create a password">
+              <button type="button" class="eye" data-eye aria-label="Show password"><i data-ic="eye"></i></button>
+            </div>
+            <div class="pw-meter"><i id="pwb"></i></div>
+            <div class="small text-danger mt-1" id="spe"></div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small text-secondary" for="sc">Confirm Password</label>
+            <div class="input-icon">
+              <i data-ic="lock"></i>
+              <input class="form-control" id="sc" type="password" autocomplete="new-password" placeholder="Confirm your password">
+            </div>
+            <div class="small text-danger mt-1" id="sce"></div>
+          </div>
+
+          <div class="form-check mb-1">
+            <input class="form-check-input" type="checkbox" id="st">
+            <label class="form-check-label small" for="st">I agree to the <a href="terms-privacy.html" target="_blank">Terms of Service</a> and <a href="terms-privacy.html" target="_blank">Privacy Policy</a></label>
+          </div>
+          <div class="small text-danger mb-3" id="ste"></div>
+
+          <button class="btn btn-accent btn-lg w-100" id="sbtn" type="submit">Sign Up</button>
+        </form>
+
+        <div class="or">or</div>
+        <button class="btn btn-soft btn-lg w-100" data-google><i data-ic="google"></i> Sign up with Google</button>
+
+        <p class="text-center small text-secondary mt-3 mb-0">
+          Already have an account? <a href="login.html" class="fw-semibold">Login</a>
+        </p>
+
+        <div class="soc">
+          <a href="support.html" aria-label="phone"><i data-ic="phone"></i></a>
+          <a href="support.html" aria-label="mail"><i data-ic="mail"></i></a>
+          <a href="support.html" aria-label="globe"><i data-ic="globe"></i></a>
+          <a href="support.html" aria-label="chat"><i data-ic="chat"></i></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/chat.js" defer></script>
+  <script src="assets/js/pages.js" defer></script>
+  <script src="assets/js/roles.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => CA.run("signup", "public"));
+  </script>
+</body>
+</html>
